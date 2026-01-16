@@ -1,0 +1,73 @@
+:root {
+    --bg: #0f172a;
+    --accent-x: #3b82f6; /* Blue for X */
+    --accent-o: #f43f5e; /* Red for O */
+    --glass: rgba(255, 255, 255, 0.05);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+
+body {
+    background: #f1f5f9;
+    height: 100vh;
+    display: flex; justify-content: center; align-items: center;
+}
+
+.game-card {
+    background: var(--bg);
+    padding: 40px;
+    border-radius: 30px;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.4);
+    text-align: center;
+    width: 380px;
+}
+
+.badge { background: var(--accent-x); color: white; font-size: 10px; padding: 2px 8px; border-radius: 5px; }
+
+.status {
+    margin: 20px 0;
+    color: #94a3b8;
+    font-size: 1.1rem;
+    font-weight: 500;
+}
+
+.board {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.cell {
+    aspect-ratio: 1/1;
+    background: var(--glass);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2.5rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.cell:hover { background: rgba(255,255,255,0.1); }
+
+/* Colors for X and O */
+.cell.x { color: var(--accent-x); text-shadow: 0 0 15px var(--accent-x); }
+.cell.o { color: var(--accent-o); text-shadow: 0 0 15px var(--accent-o); }
+
+.btn-restart {
+    width: 100%;
+    padding: 12px;
+    background: #1e293b;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-restart:hover { background: var(--accent-x); }
